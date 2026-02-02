@@ -31,7 +31,18 @@ const title = Astro.props.title || SITE_TITLE;
 			<h1><a href="/">{SITE_TITLE}</a></h1>
 			<nav>
 				<ul>
-					{NAV_LINKS.map(link => (<li><h2><a href={link.href}>{link.label}</a></h2></li>))}
+					<>
+						{NAV_LINKS.map(link => (<li><h2><a href={link.href}>{link.label}</a></h2></li>))}
+						<li>
+							<a href="https://www.instagram.com/amarukovich" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="instagram-link">
+								<svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+									<rect width="24" height="24" rx="6" fill="#333"/>
+									<path d="M12 7.2A4.8 4.8 0 1 0 12 16.8A4.8 4.8 0 1 0 12 7.2Z" fill="white"/>
+									<circle cx="17.2" cy="6.8" r="1.2" fill="white"/>
+								</svg>
+							</a>
+						</li>
+					</>
 				</ul>
 			</nav>
 			<h2></h2>
@@ -56,4 +67,14 @@ nav ul {
   margin: 0;
 }
 
+/* Instagram icon link styling */
+.instagram-link {
+	display: flex;
+	align-items: center;
+	transition: transform 0.2s;
+}
+.instagram-link:hover {
+	transform: scale(1.1);
+	filter: brightness(1.2);
+}
 </style>
